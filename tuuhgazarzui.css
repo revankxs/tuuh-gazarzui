@@ -1,0 +1,119 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101820;
+    color: #eee8d5;
+    font-family: Georgia, serif;
+}
+
+header {
+    text-align: center;
+    padding: 25px;
+    background: #17232d;
+    border-bottom: 1px solid #a58b54;
+}
+
+header h1 {
+    letter-spacing: 5px;
+    color: #d7bd82;
+}
+
+header p {
+    margin-top: 10px;
+    color: #aaa;
+}
+
+main {
+    display: flex;
+    min-height: 85vh;
+}
+
+.map-section {
+    flex: 1;
+    padding: 25px;
+}
+
+.year-display {
+    margin-bottom: 20px;
+}
+
+.year-display span {
+    color: #bba36d;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.year-display h2 {
+    font-size: 45px;
+    color: #e3c989;
+}
+
+#map {
+    height: 500px;
+    width: 100%;
+    border: 1px solid #a58b54;
+    border-radius: 10px;
+    background: #263b45;
+}
+
+.timeline {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.timeline input {
+    flex: 1;
+    accent-color: #d7bd82;
+}
+
+button {
+    background: #a58b54;
+    color: #101820;
+    border: none;
+    padding: 10px 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #e3c989;
+}
+
+#historyPanel {
+    width: 340px;
+    padding: 30px;
+    background: #17232d;
+    border-left: 1px solid #a58b54;
+    line-height: 1.7;
+}
+
+#historyPanel h2 {
+    color: #e3c989;
+    margin: 25px 0 15px;
+}
+
+#closePanel {
+    float: right;
+}
+
+@media(max-width: 750px) {
+    main {
+        flex-direction: column;
+    }
+
+    #historyPanel {
+        width: 100%;
+        min-height: 200px;
+    }
+
+    #map {
+        height: 400px;
+    }
+}

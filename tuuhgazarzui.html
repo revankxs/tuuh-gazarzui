@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History Through Time</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+<header>
+    <h1>WORLD THROUGH TIME</h1>
+    <p>Explore the history of our world</p>
+</header>
+
+<main>
+    <section class="map-section">
+        <div class="year-display">
+            <span>SELECTED YEAR</span>
+            <h2 id="year">1492</h2>
+        </div>
+
+        <div id="map"></div>
+
+        <div class="timeline">
+            <button id="back">−100</button>
+            <input type="range" id="yearSlider"
+            min="1000" max="2026" value="1492">
+            <button id="forward">+100</button>
+        </div>
+    </section>
+
+    <aside id="historyPanel">
+        <button id="closePanel">✕</button>
+        <h2>Select a country</h2>
+        <p>Click on a country on the map to discover its history.</p>
+    </aside>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
