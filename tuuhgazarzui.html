@@ -1,48 +1,154 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>History Through Time</title>
-    <link rel="stylesheet" href="style.css">
-
+    <meta name="theme-color" content="#f5f2e9">
+    <title>Монголын түүх ба газарзүй</title>
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://{s}.tile.openstreetmap.org">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="tuuhgazarzui.css">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <link rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 
 <body>
+    <header class="site-header">
+        <a class="brand" href="#" aria-label="Монголын түүх ба газарзүй">
+            <span class="brand-mark" aria-hidden="true">М</span>
+            <span class="brand-copy">
+                <strong>МОНГОЛЫН АТЛАС</strong>
+                <span>Түүх ба газарзүй</span>
+            </span>
+        </a>
+        <nav class="site-nav" aria-label="Үндсэн цэс">
+            <a class="active" href="#explore">Судлах</a>
+            <a href="#stories">Он цаг</a>
+            <a href="#about">Тухай</a>
+        </nav>
+        <span class="header-note"><span class="status-dot"></span> Монгол орны цаг хугацааны атлас</span>
+    </header>
 
-<header>
-    <h1>WORLD THROUGH TIME</h1>
-    <p>Explore the history of our world</p>
-</header>
+    <main>
+        <section class="page-intro" id="explore">
+            <div>
+                <p class="eyebrow">НҮҮДЭЛЧДИЙН ӨВ • ӨРГӨН УУДАМ ГАЗАР</p>
+                <h1>Монголын түүх, <em>орон зайгаар.</em></h1>
+                <p class="intro-copy">Он цагийг урагш, хойш аялан Монгол орны газар нутаг, түүхэн дурсгал, хүмүүсийн тухай танилцаарай.</p>
+            </div>
+            <div class="intro-meta">
+                <span class="meta-label">ЦАГ ХУГАЦААНЫ ХҮРЭЭ</span>
+                <span class="meta-value"><span aria-hidden="true">◷</span> МЭӨ 209 — 2026</span>
+            </div>
+        </section>
 
-<main>
-    <section class="map-section">
-        <div class="year-display">
-            <span>SELECTED YEAR</span>
-            <h2 id="year">1492</h2>
+        <div class="atlas-layout">
+            <section class="map-column" aria-label="Монголын түүх, газарзүйн газрын зураг">
+                <div class="map-card">
+                    <div class="map-heading">
+                        <div>
+                            <span class="era-label" id="eraLabel">ИХ НҮҮДЭЛЧДИЙН ЭРИН</span>
+                            <h2 id="mapHeading">Монгол орон · 1206 он</h2>
+                            <p id="mapSubtitle">Тал нутгийн нэгдэл, эзэнт гүрний эхлэл.</p>
+                        </div>
+                        <span class="map-kicker"><span class="status-dot"></span> ГАЗРЫН ЗУРАГ</span>
+                    </div>
+                    <div class="map-wrap">
+                        <div id="map" role="application" aria-label="Монгол орны газрын зураг. Тэмдэглэгээг сонгож түүх, газарзүйн мэдээлэл үзнэ үү."></div>
+                        <div class="map-era-badge" id="mapEraBadge">1206 ОНЫ ТҮҮХЭН ГАЗАР</div>
+                        <div class="map-tip"><span aria-hidden="true">↖</span> Газрын тэмдэглэгээг сонгон дэлгэрүүлж үзээрэй</div>
+                    </div>
+                    <div class="map-footer">
+                        <span><span class="legend-swatch"></span> Түүхэн газар, дурсгал</span>
+                        <span id="mapLegendNote">Байгалийн газар ба 1206 оны түүхэн цэг</span>
+                    </div>
+                </div>
+
+                <section class="timeline-card" aria-label="Он цаг сонгох">
+                    <div class="timeline-topline">
+                        <label for="yearSlider">ОН ЦАГИЙН ШУГАМ</label>
+                        <output id="yearOutput" for="yearSlider">1206 он</output>
+                    </div>
+                    <div class="timeline-controls">
+                        <button class="step-button" id="back" type="button" aria-label="100 жилээр ухраах">−100</button>
+                        <div class="slider-wrap">
+                            <input type="range" id="yearSlider" min="-209" max="2026" value="1206" step="1" aria-label="Сонгосон он">
+                            <div class="slider-years" aria-hidden="true"><span>МЭӨ 209</span><span>1000</span><span>1500</span><span>2026</span></div>
+                        </div>
+                        <button class="step-button" id="forward" type="button" aria-label="100 жилээр урагшлуулах">+100</button>
+                    </div>
+                </section>
+
+                <section class="stories-section" id="stories">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">ОН ЦАГИЙН ХУУДАСНААС</p>
+                            <h2>Түүхэн цаг үеэс</h2>
+                        </div>
+                        <span class="section-aside">Он дээр дарж газрын зурагт шилжинэ</span>
+                    </div>
+                    <div class="story-grid">
+                        <button class="story-card" type="button" data-year="-209">
+                            <span class="story-year">209 <span>он МЭӨ</span></span>
+                            <span class="story-title">Хүннү гүрэн хүчирхэгжив</span>
+                            <span class="story-place">Төв Азийн тал нутаг <span aria-hidden="true">↗</span></span>
+                        </button>
+                        <button class="story-card" type="button" data-year="1206">
+                            <span class="story-year">1206 <span>он</span></span>
+                            <span class="story-title">Их Монгол улс байгуулагдав</span>
+                            <span class="story-place">Онон мөрний хөндий <span aria-hidden="true">↗</span></span>
+                        </button>
+                        <button class="story-card" type="button" data-year="1691">
+                            <span class="story-year">1691 <span>он</span></span>
+                            <span class="story-title">Халхын ноёд Манжид дагаар оров</span>
+                            <span class="story-place">Долоннуур <span aria-hidden="true">↗</span></span>
+                        </button>
+                        <button class="story-card" type="button" data-year="1911">
+                            <span class="story-year">1911 <span>он</span></span>
+                            <span class="story-title">Тусгаар тогтнолоо сэргээн тунхаглав</span>
+                            <span class="story-place">Нийслэл Хүрээ <span aria-hidden="true">↗</span></span>
+                        </button>
+                    </div>
+                </section>
+            </section>
+
+            <aside class="history-panel" id="historyPanel" aria-live="polite">
+                <div class="panel-topline">
+                    <span class="panel-index">ТАЛЫН ТЭМДЭГЛЭЛ <span>№ 01</span></span>
+                    <span class="panel-rule"></span>
+                </div>
+                <div class="panel-content" id="panelContent">
+                    <div class="panel-icon" aria-hidden="true">⌖</div>
+                    <p class="eyebrow">МОНГОЛ ОРНОО СУДАЛЪЯ</p>
+                    <h2 id="countryTitle">Тал нутаг түүхээ дэлгэнэ.</h2>
+                    <div class="panel-description" id="countryDescription">
+                        <p>Он цагийн шугамыг хөдөлгөхөд газрын зурагт Монголын нутаг дэвсгэр тэлж, хумигдах байдлаар өөрчлөгдөнө.</p>
+                        <p>Тэмдэглэгээг сонговол тухайн газрын түүх, газарзүйн тухай дэлгэрэнгүй мэдээлэл гарна.</p>
+                    </div>
+                    <div class="panel-divider"></div>
+                    <p class="panel-hint"><span class="hint-number">01</span><span>Он цагийн шугамаас үеэ сонгоно</span></p>
+                    <p class="panel-hint"><span class="hint-number">02</span><span>Газрын зурагт тэмдэглэгээ сонгоно</span></p>
+                    <p class="panel-hint"><span class="hint-number">03</span><span>Тухайн газрын түүхийг уншина</span></p>
+                </div>
+                <div class="country-record" id="countryRecord" hidden>
+                    <span class="record-label">ТОВЧ МЭДЭЭЛЭЛ</span>
+                    <p><span>Сонгосон он</span><strong id="selectedYearDetail">1206 он</strong></p>
+                    <p><span>Түүхэн тэмдэглэл</span><strong id="recordYear">1206 он</strong></p>
+                </div>
+                <button class="clear-selection" id="closePanel" type="button" hidden>Сонголтыг арилгах <span aria-hidden="true">×</span></button>
+                <div class="panel-footnote" id="about">
+                    <span>✳</span>
+                    <p>Түүхэн хил хязгаарыг сургалтын зорилгоор ерөнхийлөн дүрсэлсэн. Өөр өөр үеийн хил, газар нутгийн хэмжээ маргаантай эсвэл өөрчлөмтгий тул газрын зургийг яг таг хил гэж ойлгохгүй байхыг анхаарна уу.</p>
+                </div>
+            </aside>
         </div>
+    </main>
 
-        <div id="map"></div>
+    <footer class="site-footer">
+        <span>МОНГОЛЫН АТЛАС <span class="footer-divider">/</span> ТҮҮХ БА ГАЗАРЗҮЙ</span>
+        <span>Сониуч хүмүүст зориулав <span aria-hidden="true">✳</span></span>
+    </footer>
 
-        <div class="timeline">
-            <button id="back">−100</button>
-            <input type="range" id="yearSlider"
-            min="1000" max="2026" value="1492">
-            <button id="forward">+100</button>
-        </div>
-    </section>
-
-    <aside id="historyPanel">
-        <button id="closePanel">✕</button>
-        <h2>Select a country</h2>
-        <p>Click on a country on the map to discover its history.</p>
-    </aside>
-</main>
-
-<script src="script.js"></script>
+    <script src="tuuhgazarzui.js"></script>
 </body>
 </html>
