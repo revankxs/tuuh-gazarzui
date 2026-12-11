@@ -2,155 +2,103 @@
 <html lang="mn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f5f2e9">
-    <title>Монголын түүх ба газарзүй</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ec">
+    <meta name="description" content="Монгол орны үзэсгэлэнт газрууд, аяллын мэдээлэл, аюулгүй байдлын зөвлөмж, аялагчдын сэтгэгдэл.">
+    <title>Нүүдэлчдийн мөр — Монголын аяллын ертөнц</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
     <link rel="preconnect" href="https://unpkg.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="tuuhgazarzui.css">
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script defer src="assets/aimags-data.js"></script>
+    <script defer src="tuuhgazarzui.js"></script>
 </head>
-
 <body>
     <header class="site-header">
-        <a class="brand" href="#" aria-label="Монголын түүх ба газарзүй">
-            <span class="brand-mark" aria-hidden="true">М</span>
-            <span class="brand-copy">
-                <strong>МОНГОЛЫН АТЛАС</strong>
-                <span>Түүх ба газарзүй</span>
-            </span>
+        <a class="brand" href="#home" aria-label="Нүүдэлчдийн мөр нүүр">
+            <span class="brand-mark">Н</span>
+            <span class="brand-copy"><strong data-i18n="brand">НҮҮДЭЛЧДИЙН МӨР</strong><small data-i18n="brandTagline">Монгол орноор аялахуй</small></span>
         </a>
-        <nav class="site-nav" aria-label="Үндсэн цэс">
-            <a class="active" href="#explore">Судлах</a>
-            <a href="#stories">Он цаг</a>
-            <a href="#about">Тухай</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Цэс нээх"><span></span><span></span></button>
+        <nav class="site-nav" id="siteNav" aria-label="Үндсэн цэс">
+            <a href="#home" data-i18n="navHome">Нүүр</a><a href="#explore" data-i18n="navExplore">Аялал</a><a href="#map-section" data-i18n="navMap">Газрын зураг</a><a href="#reviews" data-i18n="navReviews">Сэтгэгдэл</a><a href="#about" data-i18n="navAbout">Бидний тухай</a>
         </nav>
-        <span class="header-note"><span class="status-dot"></span> Монгол орны цаг хугацааны атлас</span>
+        <div class="header-actions"><button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">EN</button><a class="header-button" href="#plan"><span data-i18n="planTrip">Аяллаа төлөвлөх</span> <span>↗</span></a></div>
     </header>
 
     <main>
-        <section class="page-intro" id="explore">
-            <div>
-                <p class="eyebrow">НҮҮДЭЛЧДИЙН ӨВ • ӨРГӨН УУДАМ ГАЗАР</p>
-                <h1>Монголын түүх, <em>орон зайгаар.</em></h1>
-                <p class="intro-copy">Он цагийг урагш, хойш аялан Монгол орны газар нутаг, түүхэн дурсгал, хүмүүсийн тухай танилцаарай.</p>
-            </div>
-            <div class="intro-meta">
-                <span class="meta-label">ЦАГ ХУГАЦААНЫ ХҮРЭЭ</span>
-                <span class="meta-value"><span aria-hidden="true">◷</span> МЭӨ 209 — 2026</span>
-            </div>
-        </section>
-
-        <div class="atlas-layout">
-            <section class="map-column" aria-label="Монголын түүх, газарзүйн газрын зураг">
-                <div class="map-card">
-                    <div class="map-heading">
-                        <div>
-                            <span class="era-label" id="eraLabel">ИХ НҮҮДЭЛЧДИЙН ЭРИН</span>
-                            <h2 id="mapHeading">Монгол орон · 1206 он</h2>
-                            <p id="mapSubtitle">Тал нутгийн нэгдэл, эзэнт гүрний эхлэл.</p>
-                        </div>
-                        <span class="map-kicker"><span class="status-dot"></span> ГАЗРЫН ЗУРАГ</span>
-                    </div>
-                    <div class="map-wrap">
-                        <div id="map" role="application" aria-label="Монгол орны газрын зураг. Тэмдэглэгээг сонгож түүх, газарзүйн мэдээлэл үзнэ үү."></div>
-                        <div class="map-era-badge" id="mapEraBadge">1206 ОНЫ ТҮҮХЭН ГАЗАР</div>
-                        <div class="map-tip"><span aria-hidden="true">↖</span> Газрын тэмдэглэгээг сонгон дэлгэрүүлж үзээрэй</div>
-                    </div>
-                    <div class="map-footer">
-                        <span><span class="legend-swatch"></span> <span id="mapLegendLabel">Түүхэн нутаг дэвсгэр</span></span>
-                        <span id="mapLegendNote">Тухайн үеийн хил, нөлөөний бүдүүвч зураг</span>
-                    </div>
+        <div id="homeView">
+            <section class="hero" id="home">
+                <div class="hero-image"></div><div class="hero-shade"></div>
+                <div class="hero-content">
+                    <p class="eyebrow hero-eyebrow"><span></span> <span data-i18n="heroEyebrow">АЯЛЛЫН ТЭМДЭГЛЭЛЭЭ ЭХЛҮҮЛЭХ НЬ</span></p>
+                    <h1 data-i18n="heroTitle">Монголын аяллын<br><em>ертөнц.</em></h1>
+                    <p data-i18n="heroDescription">Мөнх цаст уулсаас говийн элсэн манхан хүртэл. Монголын үзэсгэлэнт газруудыг газрын зураг дээрээс нээж, аяллаа өөрийнхөөрөө төлөвлөөрэй.</p>
+                    <a class="button button-light" href="#map-section"><span data-i18n="heroMap">Газрын зураг үзэх</span> <span>↓</span></a>
                 </div>
-
-                <section class="timeline-card" aria-label="Он цаг сонгох">
-                    <div class="timeline-topline">
-                        <label for="yearSlider">ОН ЦАГИЙН ШУГАМ</label>
-                        <output id="yearOutput" for="yearSlider">1206 он</output>
-                    </div>
-                    <div class="timeline-controls">
-                        <button class="step-button" id="back" type="button" aria-label="100 жилээр ухраах">−100</button>
-                        <div class="slider-wrap">
-                            <input type="range" id="yearSlider" min="-209" max="2026" value="1206" step="1" aria-label="Сонгосон он">
-                            <div class="slider-years" aria-hidden="true"><span>МЭӨ 209</span><span>1000</span><span>1500</span><span>2026</span></div>
-                        </div>
-                        <button class="step-button" id="forward" type="button" aria-label="100 жилээр урагшлуулах">+100</button>
-                    </div>
-                </section>
-
-                <section class="stories-section" id="stories">
-                    <div class="section-heading">
-                        <div>
-                            <p class="eyebrow">ОН ЦАГИЙН ХУУДАСНААС</p>
-                            <h2>Түүхэн цаг үеэс</h2>
-                        </div>
-                        <span class="section-aside">Он дээр дарж газрын зурагт шилжинэ</span>
-                    </div>
-                    <div class="story-grid">
-                        <button class="story-card" type="button" data-year="-209">
-                            <span class="story-year">209 <span>он МЭӨ</span></span>
-                            <span class="story-title">Хүннү гүрэн хүчирхэгжив</span>
-                            <span class="story-place">Төв Азийн тал нутаг <span aria-hidden="true">↗</span></span>
-                        </button>
-                        <button class="story-card" type="button" data-year="1206">
-                            <span class="story-year">1206 <span>он</span></span>
-                            <span class="story-title">Их Монгол улс байгуулагдав</span>
-                            <span class="story-place">Онон мөрний хөндий <span aria-hidden="true">↗</span></span>
-                        </button>
-                        <button class="story-card" type="button" data-year="1691">
-                            <span class="story-year">1691 <span>он</span></span>
-                            <span class="story-title">Халхын ноёд Манжид дагаар оров</span>
-                            <span class="story-place">Долоннуур <span aria-hidden="true">↗</span></span>
-                        </button>
-                        <button class="story-card" type="button" data-year="1911">
-                            <span class="story-year">1911 <span>он</span></span>
-                            <span class="story-title">Тусгаар тогтнолоо сэргээн тунхаглав</span>
-                            <span class="story-place">Нийслэл Хүрээ <span aria-hidden="true">↗</span></span>
-                        </button>
-                    </div>
-                </section>
+                <div class="hero-caption"><span data-i18n="heroCaption">ӨРГӨН УУДАМ · МӨНХИЙН ХӨХ ТЭНГЭР</span><span data-i18n="heroCaptionEnd">АЯЛАЛ ЭНДЭЭС ЭХЭЛНЭ</span></div>
+                <span class="hero-seal" aria-hidden="true">ᠮ</span>
             </section>
 
-            <aside class="history-panel" id="historyPanel" aria-live="polite">
-                <div class="panel-topline">
-                    <span class="panel-index">ТАЛЫН ТЭМДЭГЛЭЛ <span>№ 01</span></span>
-                    <span class="panel-rule"></span>
+            <section class="welcome section-shell">
+                <div><p class="eyebrow" data-i18n="welcomeEyebrow">НЭГ ОРОН · ОЛОН ЕРТӨНЦ</p><h2 data-i18n="welcomeTitle">Монгол орон<br><em>таныг хүлээж байна.</em></h2></div>
+                <p data-i18n="welcomeDescription">Цэнгэг нуурууд, нүүдэлчдийн өв, эртний хотын туурь, од түгсэн шөнийн тэнгэр. Очих газраа сонгоод улирал, зам, аяллын зөвлөмжтэй танилцаарай.</p>
+            </section>
+
+            <section class="map-section section-shell" id="map-section">
+                <div class="section-heading">
+                    <div><p class="eyebrow" data-i18n="mapEyebrow">АЯЛЛЫН ГОЛ ЗУРАГ</p><h2 data-i18n="mapTitle">Хаашаа <em>аялах вэ?</em></h2></div>
+                    <p data-i18n="mapDescription">Аймгийн хил эсвэл газрын нэр дээр дарж сонгоно уу. Аяллын тэмдэглэгээнээс очих газрын дэлгэрэнгүйг нээнэ.</p>
                 </div>
-                <div class="panel-content" id="panelContent">
-                    <div class="panel-icon" aria-hidden="true">⌖</div>
-                    <p class="eyebrow">МОНГОЛ ОРНОО СУДАЛЪЯ</p>
-                    <h2 id="countryTitle">Тал нутаг түүхээ дэлгэнэ.</h2>
-                    <div class="panel-description" id="countryDescription">
-                        <p>Газрын зураг дээрх он цагийн хүрээ нь тухайн үеийн Монголын улс, эзэнт гүрэн, улс төрийн нөлөөний хүрээг ерөнхийлөн харуулна.</p>
-                        <p>Он цагийн шугамыг хөдөлгөж өөр өөр үеийн нутаг дэвсгэр болон түүхэн тайлбарыг харьцуулж үзээрэй.</p>
+                <div class="map-tools">
+                    <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only" data-i18n="searchLabel">Аяллын газар хайх</span><input id="destinationSearch" type="search" placeholder="Газар, аймаг хайх…" data-i18n-placeholder="searchPlaceholder" autocomplete="off"></label>
+                    <label class="select-box"><span class="sr-only" data-i18n="categoryLabel">Аяллын төрлөөр шүүх</span><select id="categoryFilter"><option value="" data-i18n="categoryAll">Бүх аяллын төрөл</option><option value="Уул" data-i18n="categoryMountains">⛰ Уулс</option><option value="Нуур, гол" data-i18n="categoryLakes">◉ Нуур, гол</option><option value="Говь" data-i18n="categoryDesert">☀ Говь</option><option value="Түүх" data-i18n="categoryHistory">⌂ Түүхэн газар</option><option value="Байгаль" data-i18n="categoryNature">❋ Байгалийн үзэсгэлэн</option><option value="Майхан" data-i18n="categoryCamping">△ Майхант аялал</option></select></label>
+                    <label class="select-box"><span class="sr-only" data-i18n="seasonLabel">Улирлаар шүүх</span><select id="seasonFilter"><option value="" data-i18n="seasonAll">Бүх улирал</option><option value="Зун" data-i18n="summer">Зун</option><option value="Намар" data-i18n="autumn">Намар</option><option value="Өвөл" data-i18n="winter">Өвөл</option><option value="Хавар" data-i18n="spring">Хавар</option></select></label>
+                    <button class="clear-filters" id="clearFilters" type="button" data-i18n="clearFilters">Цэвэрлэх</button>
+                </div>
+                <div class="map-layout">
+                    <div class="map-card">
+                        <div class="map-topline"><span><i class="live-dot"></i> <span data-i18n="mapTopline">МОНГОЛ УЛС · АЯЛЛЫН ГАЗРУУД</span></span><span id="mapDestinationCount">АЧААЛЖ БАЙНА…</span></div>
+                        <div class="map-frame"><div id="map" role="application" aria-label="Монгол орны аймаг болон аяллын интерактив газрын зураг"></div><div class="map-message" id="mapMessage" role="status" hidden></div><div class="map-legend"><span><i></i> <span data-i18n="legendDestination">Аяллын газар</span></span><span><i class="province-dot"></i> <span data-i18n="legendProvince">Аймгийн хил</span></span><span><i class="capital-dot"></i> <span data-i18n="legendCapital">Нийслэл</span></span></div></div>
+                        <div class="province-nav"><label for="provinceSelect" data-i18n="provinceSelectLabel">Аймгаа сонгох</label><select id="provinceSelect"><option value="">Аймгууд ачаалж байна…</option></select><p id="provinceSelectionStatus" role="status" aria-live="polite" data-i18n="provinceSelectHint">Газрын зураг дээрх аймгийн хил дээр дарж сонгоно уу.</p></div>
+                        <div class="map-bottom"><span data-i18n="mapBottom">Аймгийн хил эсвэл доорх жагсаалтаас сонгоорой.</span><span>© OpenStreetMap · geoBoundaries</span></div>
                     </div>
-                    <div class="panel-divider"></div>
-                    <div id="panelHints">
-                        <p class="panel-hint"><span class="hint-number">01</span><span>Он цагийн шугамаас үеэ сонгоно</span></p>
-                        <p class="panel-hint"><span class="hint-number">02</span><span>Газрын зурагт тэмдэглэгээ сонгоно</span></p>
-                        <p class="panel-hint"><span class="hint-number">03</span><span>Тухайн газрын түүхийг уншина</span></p>
-                    </div>
+                    <aside class="map-side-note"><span class="note-flower">✳</span><p class="eyebrow" data-i18n="travelerNote">АЯЛАГЧДАД</p><h3 data-i18n="roadStory">Зам бүр<br>нэг түүхтэй.</h3><p data-i18n="travelAdvice">Холын замд гарахын өмнө цаг агаар, замын нөхцөл, шатахуун болон сүлжээний хүртээмжийг шалгаарай.</p><div class="mini-weather"><span>✦</span><p><strong data-i18n="wideLand">Уудам нутагт</strong><br><span data-i18n="timeDistance">зай, цаг хоёроо тооцоолоорой.</span></p></div></aside>
                 </div>
-                <div class="country-record" id="countryRecord" hidden>
-                    <span class="record-label">ТҮҮХЭН ХУГАЦАА</span>
-                    <p><span>Сонгосон он</span><strong id="selectedYearDetail">1206 он</strong></p>
-                    <p><span>Харуулж буй үе</span><strong id="recordYear">1200–1206 он</strong></p>
+            </section>
+
+            <section class="destinations-section section-shell" id="explore">
+                <div class="section-heading"><div><p class="eyebrow" data-i18n="featuredEyebrow">ОНЦЛОХ ЧИГЛЭЛ</p><h2 data-i18n="featuredTitle">Аялагчдын <em>сонголт</em></h2></div><a class="text-link" href="#map-section"><span data-i18n="openMap">Газрын зураг нээх</span> <span>→</span></a></div>
+                <div class="destination-grid" id="destinationGrid"></div>
+                <p class="empty-state" id="emptyState" hidden data-i18n="emptySearch">Таны хайлтад тохирох газар олдсонгүй.</p>
+            </section>
+
+            <section class="plan-section section-shell" id="plan">
+                <div class="plan-card">
+                    <div class="plan-copy"><p class="eyebrow" data-i18n="planEyebrow">АЯЛАЛД ГАРАХААС ӨМНӨ</p><h2 data-i18n="planTitle">Сайхан аялал<br><em>сайн төлөвлөгөөнөөс.</em></h2><p data-i18n="planDescription">Уудам Монголын зам урт. Улирал, тээвэр, цаг агаар, шатахуун болон холбооны сүлжээг урьдчилан тооцоолж, орон нутгийн хөтөчтэй зөвлөлдөөрэй.</p></div>
+                    <div class="plan-checklist"><h3 data-i18n="planChecklist">Аяллын бэлтгэл</h3><label><input type="checkbox" data-plan-check="weather"> <span data-i18n="checkWeather">Цаг агаар, замын мэдээ шалгах</span></label><label><input type="checkbox" data-plan-check="fuel"> <span data-i18n="checkSupplies">Шатахуун, ус, хүнсээ базаах</span></label><label><input type="checkbox" data-plan-check="offline"> <span data-i18n="checkMap">Газрын зураг, чиглэлээ татах</span></label><label><input type="checkbox" data-plan-check="guide"> <span data-i18n="checkGuide">Хөтөч, ойр дотныхондоо мэдэгдэх</span></label><label><input type="checkbox" data-plan-check="firstAid"> <span data-i18n="checkFirstAid">Анхны тусламж, эмээ бэлтгэх</span></label><label><input type="checkbox" data-plan-check="clothing"> <span data-i18n="checkClothing">Дулаан болон борооны хувцас авах</span></label><label><input type="checkbox" data-plan-check="documents"> <span data-i18n="checkDocuments">Бичиг баримт, зөвшөөрлөө шалгах</span></label><label><input type="checkbox" data-plan-check="vehicle"> <span data-i18n="checkVehicle">Машин, нөөц дугуйгаа шалгах</span></label><label><input type="checkbox" data-plan-check="power"> <span data-i18n="checkPower">Бэлэн мөнгө, цэнэглэгч, power bank авах</span></label><label><input type="checkbox" data-plan-check="waste"> <span data-i18n="checkWaste">Хогийн уут, дахин ашиглах сав бэлдэх</span></label><p id="planProgress">0 / 10 бэлтгэл хангагдсан</p></div>
                 </div>
-                <button class="clear-selection" id="closePanel" type="button" hidden>Сонголтыг арилгах <span aria-hidden="true">×</span></button>
-                <div class="panel-footnote" id="about">
-                    <span>✳</span>
-                    <p>Хилийн шугамууд нь түүхэн газрын зураг, эх сурвалжаас сэдэвлэсэн ерөнхий бүдүүвч. Шууд захиргаа, хараат холбоо, дайны түр хяналт өөр ойлголт тул дүрсийг өнөөгийн улсын нарийн хилтэй адилтгаж болохгүй.</p>
-                </div>
-            </aside>
+            </section>
+
+            <section class="recent-section section-shell" id="reviews">
+                <div class="section-heading"><div><p class="eyebrow" data-i18n="recentEyebrow">АЯЛАГЧДЫН МӨР</p><h2 data-i18n="recentTitle">Сүүлд <em>үзсэн газрууд</em></h2></div><p data-i18n="recentDescription">Танд таалагдсан газраа хадгалж, өөрийн аяллын тэмдэглэлээ хуваалцаарай.</p></div>
+                <div class="recent-grid" id="recentGrid"></div>
+                <div class="storage-note" id="storageNote" data-i18n="storageNote">Сэтгэгдэл болон аяллын зураг энэ төхөөрөмжийн хөтөчид хадгалагдана.</div>
+            </section>
         </div>
+
+        <section id="destinationPage" class="destination-page" hidden></section>
     </main>
 
-    <footer class="site-footer">
-        <span>МОНГОЛЫН АТЛАС <span class="footer-divider">/</span> ТҮҮХ БА ГАЗАРЗҮЙ</span>
-        <span>Сониуч хүмүүст зориулав <span aria-hidden="true">✳</span></span>
+    <footer class="site-footer" id="about">
+        <a class="brand footer-brand" href="#home"><span class="brand-mark">Н</span><span class="brand-copy"><strong data-i18n="brand">НҮҮДЭЛЧДИЙН МӨР</strong><small data-i18n="brandTagline">Монгол орноор аялахуй</small></span></a>
+        <p data-i18n="footerMessage">Монгол орныг хүндэтгэн аялж, дурсамжаа хуваалцаарай.</p>
+        <a class="back-top" href="#home" data-i18n="backTop">Эхлэл рүү ↑</a>
+        <small data-i18n="footerNote">Зургийн мэдээлэл © OpenStreetMap, geoBoundaries · Аялагчдын сэтгэгдэл энэ төхөөрөмжид хадгалагдана.</small>
     </footer>
-
-    <script src="assets/aimags-data.js"></script>
-    <script src="tuuhgazarzui.js"></script>
 </body>
 </html>
