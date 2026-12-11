@@ -220,7 +220,7 @@ const historicalPeriods = [
         ]],
         focus: [46.8, 103.8],
         zoom: 4,
-        paragraphs: [s
+        paragraphs: [
             '1924 онд анхдугаар Үндсэн хуулийг баталж, Бүгд Найрамдах Монгол Ард Улсыг тунхаглан, нийслэлийг Улаанбаатар хэмээн нэрлэжээ. Шинэ төрийн байгуулал, боловсрол, эрүүл мэндийн тогтолцоо улс даяар бий болж, нүүдлийн амьдралтай зэрэгцэн хот суурин нэмэгдэв.',
             'XX зууны дунд үед Монгол Улс Зөвлөлт Холбоот Улстай ойр харилцаатай байж, үйлдвэр, төмөр зам, сургууль, эмнэлэг хөгжүүлсэн. Мал аж ахуй эдийн засаг, соёлын гол хэсэг хэвээр үлдсэн ч хамтралжуулалт, хотжилт хүмүүсийн амьдралд томоохон өөрчлөлт авчирсан.',
             'Энэ үеийн дүрс нь өнөөгийн Монгол Улсын олон улсын хилтэй ойролцоо. Түүхэн газрын зурагт ашигласан хилийн эх сурвалж, хэмжилт бүрэн ижил биш тул эндхүү шугамыг нарийн кадастрын хил бус, харьцуулалтын зориулалттай бүдүүвч гэж үзнэ.'
@@ -498,7 +498,7 @@ document.querySelectorAll('.story-card').forEach(card => {
 updateYear();
 
 if (typeof L === 'undefined') {
-    mapStatus.textContent = 'Газрын зургийг ачаалахад интернэт холболт шаардлагатай.';
+    mapStatus.textContent = 'Газрын зургийн санг ачаалж чадсангүй. Интернэт холболтоо шалгаад хуудсыг дахин нээнэ үү.';
     mapStatus.hidden = false;
 } else {
     map = L.map(mapElement, { scrollWheelZoom: false, zoomControl: false }).setView([46.8, 103.8], 4);
@@ -531,57 +531,26 @@ if (typeof L === 'undefined') {
 
     updateYear();
 
-    fetch('https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson')
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`Монгол орны хил хязгаарыг ачаалж чадсангүй (${response.status}).`);
+    if (!window.MONGOLIA_AIMAG_GEOJSON) {
+        mapStatus.textContent = 'Аймгийн газрын зургийн өгөгдөл олдсонгүй. assets/aimags-data.js файлыг шалгана уу.';
+        mapStatus.hidden = false;
+    } else {
+        countriesLayer = L.geoJSON(window.MONGOLIA_AIMAG_GEOJSON, {
+            style: {
+                color: '#49684f',
+                weight: 1.2,
+                fillColor: '#dce7d7',
+                fillOpacity: 0.8
+            },
+            onEachFeature: (feature, layer) => {
+                const aimag = feature.properties.shapeName;
+                layer.bindTooltip(aimag, { sticky: true });
+                layer.on('click', () => showPlace(mongoliaPlace));
             }
-            return response.json();
-        })
-        .then(data => {
-            countriesLayer = L.geoJSON(data, {
-                style: feature => {
-                    const country = feature.properties.ADMIN || feature.properties.name;
-                    const isMongolia = country === 'Mongolia';
-                    return {
-                        color: isMongolia ? '#49684f' : '#d6d3c8',
-                        weight: isMongolia ? 2 : 0.8,
-                        fillColor: isMongolia ? '#dce7d7' : '#f7f4eb',
-                        fillOpacity: 1
-                    };
-                },
-                onEachFeature: (feature, layer) => {
-                    const country = feature.properties.ADMIN || feature.properties.name;
-                    if (country === 'Mongolia') {
-                        layer.bindTooltip('Монгол Улс', { sticky: true });
-                        layer.on('click', () => showPlace(mongoliaPlace));
-                    }
-                }
-            }).addTo(map);
+        }).addTo(map);
 
-            const countryLabels = [
-                { name: 'ОРОС', coordinates: [52, 97] },
-                { name: 'ХЯТАД', coordinates: [39, 105] },
-                { name: 'БНСУ', coordinates: [36, 127.5] }
-            ];
-
-            countryLabels.forEach(country => {
-                L.marker(country.coordinates, {
-                    interactive: false,
-                    keyboard: false,
-                    icon: L.divIcon({
-                        className: 'map-country-name-icon',
-                        html: `<span>${country.name}</span>`
-                    })
-                }).addTo(map);
-            });
-
-            countriesLayer.bringToBack();
-            historicalLayer.bringToFront();
-            placesLayer.bringToFront();
-        })
-        .catch(error => {
-            mapStatus.textContent = `${error.message} Тэмдэглэгээнүүд болон он цагийн шугамыг үргэлжлүүлэн ашиглаж болно.`;
-            mapStatus.hidden = false;
-        });
+        countriesLayer.bringToBack();
+        historicalLayer.bringToFront();
+        placesLayer.bringToFront();
+    }
 }
