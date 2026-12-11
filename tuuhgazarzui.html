@@ -6,7 +6,6 @@
     <meta name="theme-color" content="#f5f2e9">
     <title>Монголын түүх ба газарзүй</title>
     <link rel="preconnect" href="https://unpkg.com">
-    <link rel="preconnect" href="https://{s}.tile.openstreetmap.org">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="tuuhgazarzui.css">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -59,8 +58,8 @@
                         <div class="map-tip"><span aria-hidden="true">↖</span> Газрын тэмдэглэгээг сонгон дэлгэрүүлж үзээрэй</div>
                     </div>
                     <div class="map-footer">
-                        <span><span class="legend-swatch"></span> Түүхэн газар, дурсгал</span>
-                        <span id="mapLegendNote">Байгалийн газар ба 1206 оны түүхэн цэг</span>
+                        <span><span class="legend-swatch"></span> <span id="mapLegendLabel">Түүхэн нутаг дэвсгэр</span></span>
+                        <span id="mapLegendNote">Тухайн үеийн хил, нөлөөний бүдүүвч зураг</span>
                     </div>
                 </div>
 
@@ -122,27 +121,29 @@
                     <p class="eyebrow">МОНГОЛ ОРНОО СУДАЛЪЯ</p>
                     <h2 id="countryTitle">Тал нутаг түүхээ дэлгэнэ.</h2>
                     <div class="panel-description" id="countryDescription">
-                        <p>Он цагийн шугамыг хөдөлгөхөд газрын зурагт Монголын нутаг дэвсгэр тэлж, хумигдах байдлаар өөрчлөгдөнө.</p>
-                        <p>Тэмдэглэгээг сонговол тухайн газрын түүх, газарзүйн тухай дэлгэрэнгүй мэдээлэл гарна.</p>
+                        <p>Газрын зураг дээрх он цагийн хүрээ нь тухайн үеийн Монголын улс, эзэнт гүрэн, улс төрийн нөлөөний хүрээг ерөнхийлөн харуулна.</p>
+                        <p>Он цагийн шугамыг хөдөлгөж өөр өөр үеийн нутаг дэвсгэр болон түүхэн тайлбарыг харьцуулж үзээрэй.</p>
                     </div>
                     <div class="panel-divider"></div>
-                    <p class="panel-hint"><span class="hint-number">01</span><span>Он цагийн шугамаас үеэ сонгоно</span></p>
-                    <p class="panel-hint"><span class="hint-number">02</span><span>Газрын зурагт тэмдэглэгээ сонгоно</span></p>
-                    <p class="panel-hint"><span class="hint-number">03</span><span>Тухайн газрын түүхийг уншина</span></p>
+                    <div id="panelHints">
+                        <p class="panel-hint"><span class="hint-number">01</span><span>Он цагийн шугамаас үеэ сонгоно</span></p>
+                        <p class="panel-hint"><span class="hint-number">02</span><span>Газрын зурагт тэмдэглэгээ сонгоно</span></p>
+                        <p class="panel-hint"><span class="hint-number">03</span><span>Тухайн газрын түүхийг уншина</span></p>
+                    </div>
                 </div>
                 <div class="country-record" id="countryRecord" hidden>
-                    <span class="record-label">ТОВЧ МЭДЭЭЛЭЛ</span>
+                    <span class="record-label">ТҮҮХЭН ХУГАЦАА</span>
                     <p><span>Сонгосон он</span><strong id="selectedYearDetail">1206 он</strong></p>
-                    <p><span>Түүхэн тэмдэглэл</span><strong id="recordYear">1206 он</strong></p>
+                    <p><span>Харуулж буй үе</span><strong id="recordYear">1200–1206 он</strong></p>
                 </div>
                 <button class="clear-selection" id="closePanel" type="button" hidden>Сонголтыг арилгах <span aria-hidden="true">×</span></button>
                 <div class="panel-footnote" id="about">
                     <span>✳</span>
-                    <p>Түүхэн хил хязгаарыг сургалтын зорилгоор ерөнхийлөн дүрсэлсэн. Өөр өөр үеийн хил, газар нутгийн хэмжээ маргаантай эсвэл өөрчлөмтгий тул газрын зургийг яг таг хил гэж ойлгохгүй байхыг анхаарна уу.</p>
+                    <p>Хилийн шугамууд нь түүхэн газрын зураг, эх сурвалжаас сэдэвлэсэн ерөнхий бүдүүвч. Шууд захиргаа, хараат холбоо, дайны түр хяналт өөр ойлголт тул дүрсийг өнөөгийн улсын нарийн хилтэй адилтгаж болохгүй.</p>
                 </div>
             </aside>
-        </div>
-    </main>
+s        </div>
+ s   </main>
 
     <footer class="site-footer">
         <span>МОНГОЛЫН АТЛАС <span class="footer-divider">/</span> ТҮҮХ БА ГАЗАРЗҮЙ</span>
